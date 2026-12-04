@@ -16,7 +16,8 @@ public class UserUnitResourceFromEntityAssembler {
                 entity.getStatus(),
                 entity.getRelationType() != null ? entity.getRelationType().name() : RelationType.OWNER.name(),
                 entity.getResidentEmail(),
-                entity.getFailureReason()
+                entity.getFailureReason(),
+                entity.getUnit().getBuilding() != null ? entity.getUnit().getBuilding().getIdBuilding() : null
         );
     }
 }

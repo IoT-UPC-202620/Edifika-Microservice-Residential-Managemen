@@ -251,4 +251,34 @@ class ResidentialControllerTest {
         verify(residentialQueryService, times(1))
                 .getResidentsByBuildingId(1L);
     }
+
+    @Test
+    void getActiveUnitOfUserIncludesBuilding() {
+        var building = mock(Building.class);
+        var unit = mock(Unit.class);
+        var userUnit = mock(UserUnit.class);
+        when(building.getIdBuilding()).thenReturn(1L);
+        when(unit.getIdUnit()).thenReturn(10L);
+        when(unit.getBuilding()).thenReturn(building);
+        when(userUnit.getIdUserUnit()).thenReturn(100L);
+        when(userUnit.getUnit()).thenReturn(unit);
+        when(userUnit.getIdUser()).thenReturn(7L);
+        when(userUnit.getStatus()).thenReturn("ACTIVE");
+        when(residentialQueryService.getActiveUserUnitByUserId(7L)).thenReturn(java.util.Optional.of(userUnit));
+
+        var result = residentialController.getActiveUnitOfUser(7L);
+
+        assertEquals(10L, result.idUnit());
+        assertEquals(1L, result.idBuilding());
+        assertEquals("ACTIVE", result.status());
+    }
+
+    @Test
+    void getActiveUnitOfUserNotFound() {
+        when(residentialQueryService.getActiveUserUnitByUserId(7L)).thenReturn(java.util.Optional.empty());
+
+        var error = assertThrows(org.springframework.web.server.ResponseStatusException.class,
+                () -> residentialController.getActiveUnitOfUser(7L));
+        assertEquals(404, error.getStatusCode().value());
+    }
 }

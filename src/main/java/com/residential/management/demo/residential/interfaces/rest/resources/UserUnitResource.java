@@ -11,6 +11,8 @@ public record UserUnitResource(
         String status,
         String relationType,
         String residentEmail,
-        String failureReason
+        String failureReason,
+        /** Torre de la unidad: la app la usa para resolver la residencia del usuario. */
+        Long idBuilding
 ) {
 }
