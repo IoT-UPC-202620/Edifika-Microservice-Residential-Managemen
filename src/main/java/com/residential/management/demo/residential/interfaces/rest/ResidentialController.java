@@ -69,20 +69,6 @@ public class ResidentialController {
                 .toList();
     }
 
-    @GetMapping("/buildings/{idBuilding}")
-    public BuildingResource getBuildingById(@PathVariable Long idBuilding) {
-        return residentialQueryService.getBuildingById(idBuilding)
-                .map(BuildingResourceFromEntityAssembler::toResourceFromEntity)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Building not found"));
-    }
-
-    @GetMapping("/units/{idUnit}")
-    public UnitResource getUnitById(@PathVariable Long idUnit) {
-        return residentialQueryService.getUnitById(idUnit)
-                .map(UnitResourceFromEntityAssembler::toResourceFromEntity)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Unit not found"));
-    }
-
     /**
      * Residencia actual del usuario (incluye idBuilding). La usa la app móvil al iniciar
      * sesión, porque el JWT del IAM no conoce edificios.

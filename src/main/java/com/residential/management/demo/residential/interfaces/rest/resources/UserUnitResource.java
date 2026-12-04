@@ -9,7 +9,10 @@ public record UserUnitResource(
         LocalDateTime startDate,
         LocalDateTime endDate,
         String status,
+        String relationType,
         String residentEmail,
+        String failureReason,
+        /** Torre de la unidad: la app la usa para resolver la residencia del usuario. */
         Long idBuilding
 ) {
 }
